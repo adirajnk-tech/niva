@@ -1,0 +1,19 @@
+# Runs the same gate as `make system-test` on every PR. Owner: @Aashish.
+name: system-test
+on:
+  pull_request:
+  push:
+    branches: [integration, main]
+jobs:
+  system-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pydantic fastapi httpx uvicorn
+      - run: python scripts/check_boundaries.py
+      - name: system test (informational until the PR targets main)
+        run: python scripts/system_test.py
+        continue-on-error: ${{ github.event_name == 'pull_request' && github.base_ref != 'main' }}
+        env: { PYTHONPATH: ".", NIVA_LLM: "fake" }

@@ -1,0 +1,8 @@
+[project]
+name = "niva"
+version = "0.1.0"
+description = "Niva: AI hospital receptionist with an Emergency Fast-Track (Team PATRAO, CODERED'26)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110

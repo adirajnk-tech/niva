@@ -1,0 +1,9 @@
+# Pin EXACT versions on Day 1 (pip freeze > requirements.lock) so all 4 laptops match.
+pydantic>=2.7,<3
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27            # FastAPI TestClient (system-test stage 4)
+openai>=1.40           # only used when NIVA_LLM=openai
+# Ready-made component (Part 4 wires it in). Pick the extras for the STT/TTS you use,
+# e.g. pipecat-ai[webrtc,silero,deepgram,cartesia]. Check docs.pipecat.ai for extra names.
+pipecat-ai[webrtc,silero]

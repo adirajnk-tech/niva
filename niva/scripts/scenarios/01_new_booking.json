@@ -1,0 +1,15 @@
+{
+  "name": "Journey 1: new patient books an appointment",
+  "lang": "en",
+  "turns": [
+    {"say": "Hi, I want to book an appointment", "expect": {"state": "identifying"}},
+    {"say": "98765 43210", "expect": {"state": "identifying"}},
+    {"say": "Ravi Kumar", "expect": {"state": "collecting"}},
+    {"say": "general medicine tomorrow please", "expect": {"state": "offering_slots"}},
+    {"say": "the first one", "expect": {"state": "confirming"}},
+    {"say": "yes", "expect": {"state": "booked", "end_call": true}}
+  ],
+  "final": {"state": "booked", "kind": "new_booking", "tier": 0,
+            "events_include": ["appointment_booked", "journey_ended"],
+            "max_llm_calls": 0}
+}

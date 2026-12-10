@@ -1,0 +1,15 @@
+# Replace the placeholder handles with your real GitHub usernames (Step 4 in CONTRIBUTING.md).
+# The LAST matching line wins. A PR touching these paths auto-requests the owner's review.
+
+*                          @ADIRAJ_GH
+/src/core/                 @ADIRAJ_GH
+/docs/design/              @ADIRAJ_GH
+/src/storage/              @PANKAJ_GH
+/src/engine/               @HARDIK_GH
+/src/interface/            @AASHISH_GH
+/scripts/                  @AASHISH_GH
+/Makefile                  @AASHISH_GH
+/docs/hardware/            @ADIRAJ_GH @PANKAJ_GH
+
+# The shared contract: everyone must look at changes to it.
+/src/contracts.py          @ADIRAJ_GH @PANKAJ_GH @HARDIK_GH @AASHISH_GH

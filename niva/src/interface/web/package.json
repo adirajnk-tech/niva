@@ -1,0 +1,23 @@
+{
+  "name": "niva-web",
+  "private": true,
+  "version": "0.1.0",
+  "//": "Owner @Aashish (Part 4). After `npm install`, replace every \"latest\" with the exact installed version (npm ls) and commit the lockfile.",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "@pipecat-ai/client-js": "latest",
+    "@pipecat-ai/small-webrtc-transport": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/react": "latest",
+    "@types/node": "latest"
+  }
+}

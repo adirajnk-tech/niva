@@ -1,0 +1,14 @@
+{
+  "name": "Journey 2: returning patient reschedules",
+  "lang": "en",
+  "setup": {"existing_patient": {"name": "Lakshmi Devi", "phone": "+919876543211", "department": "Orthopaedics"}},
+  "turns": [
+    {"say": "I need to reschedule my appointment", "expect": {"state": "identifying"}},
+    {"say": "nine eight seven six five four three two one one", "expect": {"state": "offering_slots"}},
+    {"say": "second", "expect": {"state": "confirming"}},
+    {"say": "haan", "expect": {"state": "rescheduled", "end_call": true}}
+  ],
+  "final": {"state": "rescheduled", "kind": "reschedule", "tier": 0,
+            "events_include": ["appointment_rescheduled"],
+            "max_llm_calls": 0}
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Journey 3: urgent symptom -> Emergency Fast-Track",
+  "lang": "en",
+  "turns": [
+    {"say": "I want to book an appointment for my father", "expect": {"state": "identifying"}},
+    {"say": "he has chest pain and he can't breathe", "expect": {"state": "fast_track", "tier": 3},
+     "max_turn_ms": 200, "no_llm": true},
+    {"say": "we are at Kuvempunagar near the bus stand", "expect": {"state": "fast_track", "tier": 3}, "no_llm": true},
+    {"say": "okay book it for tomorrow", "expect": {"state": "fast_track", "tier": 3}, "no_llm": true}
+  ],
+  "final": {"state": "fast_track", "kind": "emergency", "tier": 3,
+            "events_include": ["danger_sign_detected", "alert_raised"],
+            "events_exclude": ["appointment_booked", "tool_called"],
+            "alert_must_not_contain": ["condition", "diagnosis", "heart attack", "cardiac"],
+            "ack_by": "Nurse Priya"}
+}
